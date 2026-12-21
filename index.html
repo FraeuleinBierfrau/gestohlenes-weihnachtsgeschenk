@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fallakte 24-12: Das gestohlene Weihnachtsgeschenk</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="akte">
+
+    <!-- 1. Deckblatt -->
+    <section class="seite aktiv" id="seite-deckblatt">
+      <div class="stempel">Streng geheim</div>
+      <p class="aktenzeichen">Aktenzeichen 24-12</p>
+      <h1>Das gestohlene Weihnachtsgeschenk</h1>
+      <p class="adressat">An: Top-Ermittler <strong class="ermittler-name"></strong></p>
+      <p>
+        Letzte Nacht hat ein gemeiner Räuber die Weihnachtsgeschenke gestohlen.
+        Die Polizei ist ratlos. Es gibt nur eine Person, die diesen Fall lösen kann:
+        <strong>Sie.</strong>
+      </p>
+      <button class="knopf" data-weiter="seite-tatort">Fall übernehmen</button>
+    </section>
+
+    <!-- 2. Tatort & Spuren -->
+    <section class="seite" id="seite-tatort">
+      <p class="aktenzeichen">Aktenzeichen 24-12 · Blatt 2</p>
+      <h2>Der Tatort</h2>
+      <p>
+        Das Wohnzimmer, kurz nach Mitternacht. Der Platz unter dem Weihnachtsbaum ist leer.
+        Untersuchen Sie den Tatort genau und sichern Sie alle Spuren.
+      </p>
+      <div class="spuren" id="spuren"></div>
+      <p class="hinweis" id="spuren-status"></p>
+      <button class="knopf" data-weiter="seite-verdaechtige" id="weiter-verdaechtige" disabled>Zu den Verdächtigen</button>
+    </section>
+
+    <!-- 3. Verdächtige -->
+    <section class="seite" id="seite-verdaechtige">
+      <p class="aktenzeichen">Aktenzeichen 24-12 · Blatt 3</p>
+      <h2>Die Verdächtigen</h2>
+      <p>
+        Vier Personen waren in der Tatnacht in der Nähe. Vergleichen Sie sie mit den Spuren.
+        Tippen Sie auf <em>Ausschließen</em>, um Unschuldige durchzustreichen.
+      </p>
+      <details class="notizen">
+        <summary>Gesicherte Spuren anzeigen</summary>
+        <ul id="spuren-notizen"></ul>
+      </details>
+      <div class="verdaechtige" id="verdaechtige"></div>
+      <p class="meldung" id="meldung" role="status"></p>
+    </section>
+
+    <!-- 4. Fall gelöst -->
+    <section class="seite" id="seite-geloest">
+      <div class="stempel stempel-gruen">Fall gelöst</div>
+      <p class="aktenzeichen">Aktenzeichen 24-12 · Abschlussbericht</p>
+      <h2>Täter überführt!</h2>
+      <p id="aufloesung"></p>
+      <div class="versteck">
+        <p>Beim Verhör hat der Täter das Versteck der Geschenke verraten:</p>
+        <p class="versteck-ort" id="versteck"></p>
+      </div>
+      <p>
+        Herzlichen Glückwunsch, Top-Ermittler <strong class="ermittler-name"></strong>.
+        Weihnachten ist gerettet!
+      </p>
+    </section>
+
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --tisch: #1f3b2c;
+  --papier: #f4ecd8;
+  --tinte: #2b2118;
+  --rot: #b3122e;
+  --gruen: #1d7a46;
+  --linie: #d8cbaa;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,0.06), transparent 40%),
+    var(--tisch);
+  color: var(--tinte);
+  font-family: "Courier New", Courier, monospace;
+  line-height: 1.55;
+}
+
+.akte {
+  position: relative;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 2.5rem;
+  background: var(--papier);
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  overflow: hidden;
+}
+
+/* Reiter oben an der Akte */
+.akte::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 1.5rem;
+  width: 7rem; height: 0.6rem;
+  background: var(--linie);
+  border-radius: 0 0 4px 4px;
+}
+
+.seite { display: none; animation: einblenden 0.4s ease; }
+.seite.aktiv { display: block; }
+
+@keyframes einblenden {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: 1.8rem; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1.5rem; margin: 0.25rem 0 1rem; }
+h3 { font-size: 1.1rem; margin: 0; }
+
+.aktenzeichen {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.adressat {
+  padding: 0.5rem 0;
+  border-top: 1px dashed var(--linie);
+  border-bottom: 1px dashed var(--linie);
+}
+
+.stempel {
+  float: right;
+  margin: 0 0 0.5rem 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border: 3px solid var(--rot);
+  border-radius: 4px;
+  color: var(--rot);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transform: rotate(8deg);
+  opacity: 0.85;
+}
+.stempel-gruen { border-color: var(--gruen); color: var(--gruen); }
+
+/* Knöpfe */
+.knopf {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.2rem;
+  font: inherit;
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: #fff;
+  background: var(--rot);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.2s;
+}
+.knopf:hover:not(:disabled) { filter: brightness(1.1); }
+.knopf:active:not(:disabled) { transform: scale(0.98); }
+.knopf:disabled { opacity: 0.4; cursor: not-allowed; }
+.knopf.klein { margin-top: 0; padding: 0.55rem 0.8rem; font-size: 0.9rem; }
+.knopf.grau { background: #7a6e5a; }
+
+/* Spuren */
+.spuren { display: grid; gap: 0.75rem; }
+
+.spur {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.9rem;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: #fffaf0;
+  border: 2px dashed var(--linie);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.spur-icon { grid-row: span 2; font-size: 2rem; }
+.spur-titel { font-weight: bold; }
+.spur-text { display: none; }
+.spur.aufgedeckt { border-style: solid; border-color: var(--gruen); cursor: default; }
+.spur.aufgedeckt .spur-text { display: block; }
+
+.hinweis { font-size: 0.9rem; opacity: 0.75; }
+
+/* Notizen */
+.notizen {
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.9rem;
+  background: #fff7b8;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+}
+.notizen summary { cursor: pointer; font-weight: bold; }
+.notizen ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+
+/* Verdächtige */
+.verdaechtige { display: grid; gap: 0.9rem; }
+
+.verdaechtiger {
+  padding: 0.9rem;
+  background: #fffaf0;
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  transition: opacity 0.2s;
+}
+.verdaechtiger .kopf { display: flex; align-items: center; gap: 0.6rem; }
+.v-icon { font-size: 2rem; }
+.verdaechtiger p { margin: 0.5rem 0 0.8rem; font-size: 0.95rem; }
+.aktionen { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+
+.verdaechtiger.ausgeschlossen { opacity: 0.5; }
+.verdaechtiger.ausgeschlossen h3,
+.verdaechtiger.ausgeschlossen p { text-decoration: line-through; }
+
+.meldung {
+  min-height: 1.5em;
+  margin-top: 1rem;
+  font-weight: bold;
+  color: var(--rot);
+}
+.wackeln { animation: wackeln 0.4s; }
+@keyframes wackeln {
+  0%, 100% { transform: none; }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Abschluss */
+.versteck {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: #fff;
+  border: 2px solid var(--gruen);
+  border-radius: 6px;
+}
+.versteck p { margin: 0; }
+.versteck-ort { margin-top: 0.5rem !important; font-size: 1.15rem; font-weight: bold; }
