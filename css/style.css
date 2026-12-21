@@ -185,3 +185,203 @@ h3 { font-size: 1.1rem; margin: 0; }
 }
 .versteck p { margin: 0; }
 .versteck-ort { margin-top: 0.5rem !important; font-size: 1.15rem; font-weight: bold; }
+
+/* ---------- Rätsel 1: Geheimtext & Drehscheibe ---------- */
+.geheimtext {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #fff;
+  border: 2px dashed var(--rot);
+  border-radius: 6px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-align: center;
+  word-break: break-word;
+}
+
+.scheibe-rahmen { margin: 1.5rem 0; }
+
+.scheibe {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  transition: transform 0.35s ease;
+}
+.ring-aussen { inset: 0; background: var(--tinte); color: var(--papier); }
+.ring-innen  { inset: 13%; background: #e9dcb9; color: var(--rot); border: 2px solid var(--tinte); }
+
+.ring span {
+  --winkel: 0deg; /* wird per JavaScript für jeden Buchstaben gesetzt */
+  position: absolute;
+  top: 50%; left: 50%;
+  font-weight: bold;
+  line-height: 1;
+  transform: translate(-50%, -50%) rotate(var(--winkel)) translateY(var(--radius));
+}
+.ring-aussen span { --radius: -44cqw; font-size: 5.5cqw; }
+.ring-innen span  { --radius: -30cqw; font-size: 5cqw; }
+
+.scheibe-mitte {
+  position: absolute;
+  inset: 32%;
+  display: grid;
+  place-items: center;
+  background: var(--papier);
+  border-radius: 50%;
+  text-align: center;
+}
+.legende { font-size: 3.2cqw; line-height: 1.3; }
+
+.scheibe-steuerung {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.scheibe-steuerung .knopf { width: 3.2rem; }
+
+.eingabe label { display: block; font-weight: bold; margin-bottom: 0.3rem; }
+.eingabe input {
+  width: 100%;
+  padding: 0.8rem;
+  font: inherit;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid var(--tinte);
+  border-radius: 6px;
+  background: #fff;
+}
+.eingabe .knopf { margin-top: 0.75rem; }
+
+/* ---------- Hinweise ---------- */
+.hilfe { margin-top: 1rem; border-top: 1px dashed var(--linie); padding-top: 0.75rem; }
+.hilfe-knopf {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.7rem;
+  background: none;
+  border: 1px solid var(--tinte);
+  border-radius: 4px;
+  color: inherit;
+  cursor: pointer;
+}
+.hilfe-knopf:disabled { opacity: 0.4; cursor: default; }
+.hilfe ol { margin: 0.6rem 0 0; padding-left: 1.3rem; font-size: 0.9rem; }
+.hilfe li { margin-bottom: 0.4rem; }
+
+/* ---------- Rätsel 2: Zeugen & Karte ---------- */
+.zeugen { display: grid; gap: 0.75rem; margin-bottom: 1.25rem; }
+.zeuge {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  background: #fffaf0;
+  border-left: 4px solid var(--gruen);
+  border-radius: 0 6px 6px 0;
+}
+.zeuge .kopf { display: flex; align-items: center; gap: 0.5rem; }
+.zeuge p { margin: 0.4rem 0 0; font-size: 0.95rem; font-style: italic; }
+
+.karte-rahmen { position: relative; }
+.kompass {
+  position: absolute;
+  top: -1.6rem; right: 0;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.karte {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  margin-top: 2rem;
+  padding: 3px;
+  background: #b9c2c9;
+  border-radius: 6px;
+}
+.feld {
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+.strasse {
+  background:
+    radial-gradient(circle, #8a949c 2px, transparent 3px) center / 33% 33%,
+    #d3d9dd;
+}
+.ort {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  font: inherit;
+  color: inherit;
+  background: #fffaf0;
+  border: 1px solid var(--linie);
+  cursor: pointer;
+  overflow: hidden;
+}
+.ort:hover { border-color: var(--tinte); }
+.ort.falsch { background: #f6d5d5; border-color: var(--rot); }
+.ort-icon { font-size: clamp(1.1rem, 6vw, 1.7rem); line-height: 1.1; }
+.ort-name { font-size: clamp(0.5rem, 2.2vw, 0.7rem); line-height: 1.1; text-align: center; }
+
+.fund-spur { cursor: default; margin-top: 1rem; }
+
+/* ---------- Rätsel 3: Zahlenschloss ---------- */
+.fragen { padding-left: 1.3rem; }
+.fragen li { margin-bottom: 0.5rem; }
+
+.schloss {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.5rem auto 0;
+  padding: 1rem;
+  width: fit-content;
+  background: linear-gradient(#9a9a9a, #5d5d5d);
+  border-radius: 12px;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.3);
+}
+.rad { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.rad button {
+  width: 3rem;
+  padding: 0.3rem 0;
+  font-size: 1rem;
+  background: #ddd;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ziffer {
+  width: 3rem;
+  padding: 0.5rem 0;
+  background: #111;
+  color: #f0d060;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 4px;
+}
+
+/* ---------- Zurücksetzen ---------- */
+.zuruecksetzen {
+  display: block;
+  margin: 2rem auto 0;
+  font: inherit;
+  font-size: 0.75rem;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.5;
+  text-decoration: underline;
+  cursor: pointer;
+}

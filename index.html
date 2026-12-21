@@ -9,10 +9,46 @@
 <body>
   <main class="akte">
 
-    <!-- 1. Deckblatt -->
-    <section class="seite aktiv" id="seite-deckblatt">
+    <!-- Rätsel 1: Verschlüsselte Akte -->
+    <section class="seite" id="seite-verschluesselt">
+      <div class="stempel">Verschlüsselt</div>
+      <p class="aktenzeichen">Aktenzeichen 24-12 · Zugriff gesperrt</p>
+      <h1>Gesicherte Fallakte</h1>
+      <p>
+        Diese Akte wurde verschlüsselt, damit niemand sonst an den Inhalt kommt.
+        Nur der zuständige Ermittler kann sie öffnen.
+      </p>
+      <div class="geheimtext" id="geheimtext"></div>
+      <p class="hinweis" id="schluessel-hinweis"></p>
+
+      <div class="scheibe-rahmen">
+        <div class="scheibe" id="scheibe">
+          <div class="ring ring-aussen" id="ring-aussen"></div>
+          <div class="ring ring-innen" id="ring-innen"></div>
+          <div class="scheibe-mitte">
+            <span class="legende">außen: Geheimschrift<br>innen: Klartext</span>
+          </div>
+        </div>
+        <div class="scheibe-steuerung">
+          <button class="knopf klein grau" id="scheibe-links" aria-label="Scheibe nach links drehen">◀</button>
+          <span>Verschiebung: <strong id="scheibe-wert">0</strong></span>
+          <button class="knopf klein grau" id="scheibe-rechts" aria-label="Scheibe nach rechts drehen">▶</button>
+        </div>
+      </div>
+
+      <form class="eingabe" id="passwort-form">
+        <label for="passwort">Passwort</label>
+        <input id="passwort" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="knopf" type="submit">Akte öffnen</button>
+      </form>
+      <p class="meldung" id="passwort-meldung" role="status"></p>
+      <div class="hilfe" data-raetsel="verschluesselt"></div>
+    </section>
+
+    <!-- Deckblatt -->
+    <section class="seite" id="seite-deckblatt">
       <div class="stempel">Streng geheim</div>
-      <p class="aktenzeichen">Aktenzeichen 24-12</p>
+      <p class="aktenzeichen">Aktenzeichen 24-12 · Blatt 1</p>
       <h1>Das gestohlene Weihnachtsgeschenk</h1>
       <p class="adressat">An: Top-Ermittler <strong class="ermittler-name"></strong></p>
       <p>
@@ -23,7 +59,7 @@
       <button class="knopf" data-weiter="seite-tatort">Fall übernehmen</button>
     </section>
 
-    <!-- 2. Tatort & Spuren -->
+    <!-- Tatort -->
     <section class="seite" id="seite-tatort">
       <p class="aktenzeichen">Aktenzeichen 24-12 · Blatt 2</p>
       <h2>Der Tatort</h2>
@@ -33,33 +69,76 @@
       </p>
       <div class="spuren" id="spuren"></div>
       <p class="hinweis" id="spuren-status"></p>
-      <button class="knopf" data-weiter="seite-verdaechtige" id="weiter-verdaechtige" disabled>Zu den Verdächtigen</button>
+      <button class="knopf" data-weiter="seite-flucht" id="weiter-flucht" disabled>Zeugen befragen</button>
     </section>
 
-    <!-- 3. Verdächtige -->
-    <section class="seite" id="seite-verdaechtige">
+    <!-- Rätsel 2: Fluchtweg -->
+    <section class="seite" id="seite-flucht">
       <p class="aktenzeichen">Aktenzeichen 24-12 · Blatt 3</p>
+      <h2>Der Fluchtweg</h2>
+      <p>
+        Drei Zeugen haben den Räuber in der Tatnacht gesehen (oder gerochen).
+        Jeder erinnert sich nur an ein Stück seines Fluchtwegs.
+        Setzen Sie die Aussagen zusammen und tippen Sie auf der Karte an, wo der Räuber sich versteckt hat.
+      </p>
+      <div class="zeugen" id="zeugen"></div>
+      <div class="karte-rahmen">
+        <div class="kompass">N ↑</div>
+        <div class="karte" id="karte"></div>
+      </div>
+      <p class="meldung" id="flucht-meldung" role="status"></p>
+      <div class="hilfe" data-raetsel="flucht"></div>
+    </section>
+
+    <!-- Fund am Versteck des Räubers -->
+    <section class="seite" id="seite-fund">
+      <p class="aktenzeichen">Aktenzeichen 24-12 · Blatt 4</p>
+      <h2 id="fund-titel"></h2>
+      <p id="fund-text"></p>
+      <div class="spur aufgedeckt fund-spur">
+        <span class="spur-icon" id="fund-icon"></span>
+        <span class="spur-titel">Neue Spur</span>
+        <span class="spur-text" id="fund-spur"></span>
+      </div>
+      <button class="knopf" data-weiter="seite-verdaechtige">Zu den Verdächtigen</button>
+    </section>
+
+    <!-- Verdächtige -->
+    <section class="seite" id="seite-verdaechtige">
+      <p class="aktenzeichen">Aktenzeichen 24-12 · Blatt 5</p>
       <h2>Die Verdächtigen</h2>
       <p>
-        Vier Personen waren in der Tatnacht in der Nähe. Vergleichen Sie sie mit den Spuren.
+        Fünf Personen waren in der Tatnacht in der Nähe. Vergleichen Sie sie mit allen Spuren.
         Tippen Sie auf <em>Ausschließen</em>, um Unschuldige durchzustreichen.
       </p>
-      <details class="notizen">
-        <summary>Gesicherte Spuren anzeigen</summary>
+      <details class="notizen" open>
+        <summary>Gesicherte Spuren</summary>
         <ul id="spuren-notizen"></ul>
       </details>
       <div class="verdaechtige" id="verdaechtige"></div>
       <p class="meldung" id="meldung" role="status"></p>
     </section>
 
-    <!-- 4. Fall gelöst -->
+    <!-- Rätsel 3: Zahlenschloss -->
+    <section class="seite" id="seite-zahlenschloss">
+      <div class="stempel stempel-gruen">Festgenommen</div>
+      <p class="aktenzeichen">Aktenzeichen 24-12 · Blatt 6</p>
+      <h2>Das Zahlenschloss</h2>
+      <p id="gestaendnis"></p>
+      <ol class="fragen" id="fragen"></ol>
+      <div class="schloss" id="schloss"></div>
+      <button class="knopf" id="schloss-oeffnen">Schloss öffnen</button>
+      <p class="meldung" id="schloss-meldung" role="status"></p>
+      <div class="hilfe" data-raetsel="zahlenschloss"></div>
+    </section>
+
+    <!-- Fall gelöst -->
     <section class="seite" id="seite-geloest">
       <div class="stempel stempel-gruen">Fall gelöst</div>
       <p class="aktenzeichen">Aktenzeichen 24-12 · Abschlussbericht</p>
-      <h2>Täter überführt!</h2>
-      <p id="aufloesung"></p>
+      <h2>Das Schloss springt auf!</h2>
       <div class="versteck">
-        <p>Beim Verhör hat der Täter das Versteck der Geschenke verraten:</p>
+        <p>In der Kiste liegt ein Zettel mit dem Versteck der Geschenke:</p>
         <p class="versteck-ort" id="versteck"></p>
       </div>
       <p>
@@ -68,6 +147,7 @@
       </p>
     </section>
 
+    <button class="zuruecksetzen" id="zuruecksetzen">Akte zurücksetzen</button>
   </main>
   <script src="js/script.js"></script>
 </body>
