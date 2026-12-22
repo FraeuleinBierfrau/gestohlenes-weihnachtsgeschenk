@@ -16,7 +16,7 @@ const FALL = {
 
   // ---------- Rätsel 1: Verschlüsselte Akte ----------
   verschluesselt: {
-    geheimtext: 'RYV JYIV HEH. TEWWASVX: DMQXWXIVR',
+    geheimtext: 'TEWWASVX: DMQXWXIVR',
     schluesselHinweis: 'Den Schlüssel kennst nur du: Es ist der Tag, an dem du geboren wurdest.',
     hilfe: [
       'Jeder Buchstabe wurde im Alphabet um gleich viele Stellen verschoben.',
