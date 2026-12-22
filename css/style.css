@@ -157,7 +157,7 @@ h3 { font-size: 1.1rem; margin: 0; }
 .v-icon { font-size: 2rem; line-height: 1; }
 .figur { width: 1em; height: 1em; display: block; }
 .verdaechtiger p { margin: 0.5rem 0 0.8rem; font-size: 0.95rem; }
-.aktionen { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.aktionen { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.8rem; }
 
 .verdaechtiger.ausgeschlossen { opacity: 0.5; }
 .verdaechtiger.ausgeschlossen h3,
@@ -355,7 +355,7 @@ h3 { font-size: 1.1rem; margin: 0; }
 .rad { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
 .trenner { width: 0.5rem; }
 .rad button {
-  width: clamp(1.9rem, 9vw, 3rem);
+  width: clamp(1.6rem, 7.5vw, 3rem);
   padding: 0.3rem 0;
   font-size: 1rem;
   background: #ddd;
@@ -364,11 +364,11 @@ h3 { font-size: 1.1rem; margin: 0; }
   cursor: pointer;
 }
 .ziffer {
-  width: clamp(1.9rem, 9vw, 3rem);
+  width: clamp(1.6rem, 7.5vw, 3rem);
   padding: 0.45rem 0;
   background: #111;
   color: #f0d060;
-  font-size: clamp(1.3rem, 6vw, 1.8rem);
+  font-size: clamp(1.1rem, 5vw, 1.8rem);
   font-weight: bold;
   text-align: center;
   border-radius: 4px;

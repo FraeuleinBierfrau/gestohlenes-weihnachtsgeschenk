@@ -10,14 +10,14 @@ const FALL = {
     passwort: 'b4a7b26646f22f83d16d3f001254ff93ee6dd6f9ac101467b735876ee8dfc37e',
     ziel: 'f6be39f841745d392d33303d82910a242718059ae3148624220848e1e884d01d',
     taeter: '549f84adb0e723625b7c9ed41ccf6c2e32f6f2e341f7cd4d6071b7e22a83fb02',
-    code: '67cb3829abdb931f89f29f965a6f2244fd2bf704ad2c44fb540c460ebd5a957e',
+    code: '30d5d7a124f3e436c783562a74222a4bb915c1a2b25f07f94d25ff9871f7448c',
   },
-  versteckVerschluesselt: '47Aqyk87Oaa1wRik.Iek6buQ0trKpjAyz4LkhmHYrHMTHTlKD39ROODmeXzkaWiRJdxG6qCpkkb1DuUiL/Yf6',
+  versteckVerschluesselt: 'dsbHfEYLXLquSKEv.ylU7wFkxALp9AfImchNdmq8BxeylFs+9YXoyozUa5oBhDoi0OKiOKVstE/X8xaSdmDBF',
 
   // ---------- Rätsel 1: Verschlüsselte Akte ----------
   verschluesselt: {
     geheimtext: 'RYV JYIV HEH. TEWWASVX: DMQXWXIVR',
-    schluesselHinweis: 'Den Schlüssel kennt nur der Ermittler: Es ist der Tag, an dem er geboren wurde.',
+    schluesselHinweis: 'Den Schlüssel kennst nur du: Es ist der Tag, an dem du geboren wurdest.',
     hilfe: [
       'Jeder Buchstabe wurde im Alphabet um gleich viele Stellen verschoben.',
       'Es zählt nur der Tag deines Geburtstags, nicht der Monat. Stelle die Scheibe auf diese Zahl.',
@@ -70,15 +70,15 @@ const FALL = {
       { x: 1, y: 4, name: 'Unser Haus', icon: '🏠' },
       { x: 3, y: 4, name: 'Nachbarhaus', icon: '🏡' },
     ],
-    falsch: 'Dort ist niemand. Haben Sie alle drei Aussagen zusammengesetzt?',
+    falsch: 'Dort ist niemand. Hast du alle drei Aussagen zusammengesetzt?',
     fund: {
       titel: 'Im alten Schuppen',
       text: 'Die Tür knarrt. Überall liegen Fetzen von Geschenkpapier, aber die Geschenke sind schon weg. Jemand hat sie weggebracht. Doch im Geschenkpapier hat sich etwas verfangen …',
-      icon: '🔍',
-      spur: 'Ein langes, rotblondes Haar.',
+      icon: '🐕',
+      spur: 'Ein Hundehaar. Eindeutig von Oscar.',
     },
     hilfe: [
-      'Beginnen Sie beim Spürhund: Er ist der Fährte von der Haustür an gefolgt.',
+      'Beginne beim Spürhund: Er ist der Fährte von der Haustür an gefolgt.',
       'Wo die Spur des Hundes endet, beginnt die Aussage der Spaziergängerin. Und wo ihre Aussage endet, beginnt die des Nachbarn.',
       'Starte bei unserem Haus und folge zuerst dem Spürhund, dann der Spaziergängerin, dann dem Nachbarn. Zähle auf der Karte Feld für Feld mit.',
     ],
@@ -89,42 +89,38 @@ const FALL = {
     {
       name: 'Jutta',
       icon: '<svg class="figur" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34C8 12 20 4 32 4s24 8 24 30v22H8z" fill="#7b4a26"/><ellipse cx="32" cy="34" rx="18" ry="21" fill="#f1c27d"/><path d="M14 30C14 16 22 9 32 9s18 7 18 21c-6-1-14-6-18-13-4 7-12 12-18 13z" fill="#7b4a26"/><circle cx="25" cy="34" r="2.6" fill="#2b2118"/><circle cx="39" cy="34" r="2.6" fill="#2b2118"/><circle cx="21" cy="42" r="3" fill="#e8967a" opacity=".5"/><circle cx="43" cy="42" r="3" fill="#e8967a" opacity=".5"/><path d="M26 45q6 5 12 0" stroke="#a0522d" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
-      beschreibung: 'Die Frau des Ermittlers, Mitte 60. Apothekerin mit dunkelbraunen Haaren, Schuhgröße 40. Geht früh ins Bett, liest gern, spielt Klavier, singt dazu und liebt Donald Duck über alles.',
-      falsch: 'Schauen Sie sich noch einmal an, was im Schuppen gefunden wurde!',
+      falsch: 'Wie sollte Oscars Haar in den Schuppen kommen?',
     },
     {
       name: 'Markus',
       icon: '<svg class="figur" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="12" cy="32" rx="5" ry="7" fill="#f1c27d"/><ellipse cx="52" cy="32" rx="5" ry="7" fill="#f1c27d"/><ellipse cx="32" cy="30" rx="20" ry="23" fill="#f1c27d"/><ellipse cx="25" cy="14" rx="7" ry="3" fill="#fff" opacity=".45"/><path d="M12 30c0 18 9 30 20 30s20-12 20-30c-4 6-8 8-12 8-3-3-13-3-16 0-4 0-8-2-12-8z" fill="#6b4226"/><path d="M25 44q7 4 14 0" stroke="#3d2614" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="24" cy="28" r="2.6" fill="#2b2118"/><circle cx="40" cy="28" r="2.6" fill="#2b2118"/><path d="M19 22q5-3 10 0M35 22q5-3 10 0" stroke="#6b4226" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
-      beschreibung: 'Der Schwiegersohn des Ermittlers, Mitte 30. Programmierer mit Glatze und braunem Bart, Schuhgröße 46. Geht spät ins Bett, spielt Video- und Kartenspiele und liebt Filme und Fantasy.',
-      falsch: 'Schauen Sie sich den Fußabdruck noch einmal an!',
+      falsch: 'Schau dir den Fußabdruck noch einmal an!',
     },
     {
       name: 'Oscar',
       icon: '🐕',
-      beschreibung: 'Der Hund der Familie, ein 11-jähriger Schäferhund. Sehr lieb und klug, schläft viel und gern und ist unglaublich verfressen.',
       falsch: 'Wäre Oscar jemals an einem vollen Keksteller vorbeigegangen?',
     },
     {
       name: 'Corinna',
       icon: '<svg class="figur" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 36C6 12 18 3 32 3s26 9 26 33v26H6z" fill="#e0995e"/><ellipse cx="32" cy="32" rx="17" ry="20" fill="#f6d1b0"/><path d="M14 28C15 14 23 8 32 8s17 6 18 20c-8-2-14-7-18-13-3 6-10 11-18 13z" fill="#e0995e"/><circle cx="25" cy="32" r="2.6" fill="#2b2118"/><circle cx="39" cy="32" r="2.6" fill="#2b2118"/><circle cx="21" cy="40" r="3" fill="#e8967a" opacity=".5"/><circle cx="43" cy="40" r="3" fill="#e8967a" opacity=".5"/><path d="M26 43q6 5 12 0" stroke="#a0522d" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
-      beschreibung: 'Die Tochter des Ermittlers. Programmiererin mit langen, rotblonden Haaren, Schuhgröße 40. Geht früh ins Bett, hört am liebsten Hörbücher, singt gern und steht gern auf der Theaterbühne. Oscar ist ihr Hund.',
       falsch: '',
     },
   ],
 
   // ---------- Rätsel 3: Zahlenschloss ----------
   zahlenschloss: {
-    gestaendnis: '{taeter} gibt alles zu! Aber die Geschenke hat sie in eine Kiste mit Zahlenschloss gesperrt. Den Code will sie nicht verraten. Sie kichert nur: „Den kennt der Ermittler doch selbst!“ Die Antworten auf diese Fragen ergeben hintereinander den Code:',
-    gruppen: [4, 3], // Ziffernräder je Frage
+    gestaendnis: '{taeter} gibt alles zu! Aber die Geschenke hat sie in eine Kiste mit Zahlenschloss gesperrt. Den Code will sie nicht verraten. Sie kichert nur: „Wenn du so ein guter Detektiv bist, findest du es schon selbst heraus!“ Die Antworten auf diese Fragen ergeben hintereinander den Code:',
+    gruppen: [4, 4], // Ziffernräder je Frage
     fragen: [
       '„Durch die Straßen auf und nieder, leuchten die Laternen wieder …“ (4 Ziffern)',
-      'Welches Nummernschild hat Donald Duck? (3 Ziffern)',
+      'Lies das Erpresserschreiben aus der Akte ganz genau. (4 Ziffern)',
     ],
     falsch: 'Das Schloss klemmt. Mindestens eine Ziffer stimmt nicht.',
     hilfe: [
-      'Das ist ein Sankt-Martins-Lied. Wie geht die nächste Zeile weiter? Sie nennt vier Farben.',
-      'Rote, Gelbe, Grüne, Blaue … Zähle auf dem Beweisfoto aus der Akte die Kugeln jeder Farbe, in genau dieser Reihenfolge. Auch 0 ist eine Ziffer!',
-      'Die ersten vier Ziffern sind 6, 4, 0 und 3. Die letzten drei stehen auf Donalds rotem Auto.',
+      'Frage 1 ist ein Sankt-Martins-Lied: Wie geht die nächste Zeile weiter? Und im Erpresserschreiben stehen die Zahlen nicht als Ziffern da.',
+      'Rote, Gelbe, Grüne, Blaue … Zähle auf dem Beweisfoto die Kugeln jeder Farbe, in genau dieser Reihenfolge. Auch 0 ist eine Ziffer! Im Erpresserschreiben verstecken sich Zahlwörter in längeren Wörtern.',
+      'Die ersten vier Ziffern sind 6, 4, 0 und 3. Im Erpresserschreiben steckt die erste Zahl gleich im ersten Wort.',
     ],
   },
 };
@@ -309,7 +305,6 @@ document.querySelectorAll('.hilfe').forEach((box) => {
     karte.className = 'verdaechtiger';
     karte.innerHTML = `
       <div class="kopf"><span class="v-icon">${v.icon}</span><h3>${v.name}</h3></div>
-      <p>${v.beschreibung}</p>
       <div class="aktionen">
         <button class="knopf klein grau">Ausschließen</button>
         <button class="knopf klein">Festnehmen!</button>
